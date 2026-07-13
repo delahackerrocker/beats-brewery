@@ -32,6 +32,21 @@ npm.cmd run lint
 npm.cmd run build
 ```
 
+## Build the FTP Package
+
+```powershell
+npm.cmd run build
+npm.cmd run verify:dist
+```
+
+The production build writes a fully static site to `dist/`. Upload the **contents** of `dist/` into the server directory that is publicly available at:
+
+`https://practitioner.digital/beats-brewery/`
+
+Keep the generated `_next` directory and its nested structure intact. The production build embeds `/beats-brewery` as its base path, while `npm.cmd run dev` continues to run locally at the site root.
+
+This static package includes the current interactive search, genre filter, preview-selection feedback, and sold-exclusive state. It does not include live payments, protected downloads, authentication, or database-backed inventory; those features require the later server-side milestones documented below.
+
 `npm.cmd` is shown because some Windows PowerShell configurations block the `npm.ps1` shim. On macOS/Linux or an unrestricted shell, use `npm` normally.
 
 ## Foundation Structure

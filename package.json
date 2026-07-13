@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
-    "test": "vitest run"
+    "test": "vitest run",
+    "verify:dist": "node scripts/verify-dist.mjs"
   },
   "dependencies": {
     "next": "16.2.10",
