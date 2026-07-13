@@ -3,7 +3,7 @@ import { constants } from "node:fs";
 import path from "node:path";
 
 const distDirectory = path.resolve("dist");
-const requiredFiles = ["index.html", "404.html"];
+const requiredFiles = ["index.html", "404.html", "favicon.ico"];
 
 for (const filename of requiredFiles) {
   await access(path.join(distDirectory, filename), constants.R_OK);
@@ -13,6 +13,14 @@ const nextAssetsDirectory = path.join(distDirectory, "_next");
 await access(nextAssetsDirectory, constants.R_OK);
 
 const indexHtml = await readFile(path.join(distDirectory, "index.html"), "utf8");
+const faviconReference = 'href="/beats-brewery/favicon.ico';
+
+if (!indexHtml.includes(faviconReference)) {
+  throw new Error(
+    "dist/index.html does not reference /beats-brewery/favicon.ico.",
+  );
+}
+
 const assetReferences = [
   ...indexHtml.matchAll(/(?:src|href)="([^"]*\/_next\/[^"]+)"/g),
 ].map((match) => match[1]);
@@ -38,5 +46,5 @@ if (assetGroups.length === 0) {
 }
 
 console.log(
-  `Verified static FTP export: ${requiredFiles.length} HTML entry files, ${assetReferences.length} base-path asset references, and ${assetGroups.length} _next asset groups.`,
+  `Verified static FTP export: ${requiredFiles.length} required files, ${assetReferences.length} base-path asset references, and ${assetGroups.length} _next asset groups.`,
 );
